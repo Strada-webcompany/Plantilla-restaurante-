@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabor Urbano | Restaurante Mexicano Contemporáneo</title>
+    <meta name="description" content="Descubre Sabor Urbano en Querétaro. Innovación y tradición en un menú contemporáneo de comida mexicana. Reserva ahora.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#121212',
+                        gold: '#D4AF37',
+                        'gold-hover': '#F1C40F',
+                        beige: '#F5F5DC',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#0A0A0A] text-[#F5F5DC] font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/5214421234567" target="_blank" rel="noopener noreferrer" 
+       class="whatsapp-float fixed bottom-6 right-6 z-50 p-4 rounded-full cursor-pointer flex items-center justify-center" aria-label="Contactar por WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.347-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.876 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+        </svg>
+    </a>
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-40 transition-all duration-300 border-b border-transparent bg-transparent py-4 text-beige">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-12">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="font-display font-bold text-2xl tracking-wide text-gradient uppercase">
+                        Sabor Urbano
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#inicio" class="text-beige/80 hover:text-gold transition-colors text-sm font-medium uppercase tracking-wider">Inicio</a>
+                    <a href="#nosotros" class="text-beige/80 hover:text-gold transition-colors text-sm font-medium uppercase tracking-wider">Nosotros</a>
+                    <a href="#menu" class="text-beige/80 hover:text-gold transition-colors text-sm font-medium uppercase tracking-wider">Menú</a>
+                    <a href="#galeria" class="text-beige/80 hover:text-gold transition-colors text-sm font-medium uppercase tracking-wider">Galería</a>
+                    <a href="https://wa.me/5214421234567" target="_blank" class="border border-gold text-gold hover:bg-gold hover:text-black px-5 py-2 rounded transition-all font-medium uppercase tracking-wider text-sm shadow-[0_0_10px_rgba(212,175,55,0.2)]">
+                        Reservar
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-beige hover:text-gold focus:outline-none p-2">
+                        <svg id="mobile-menu-icon" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-black/95 backdrop-blur-xl border-t border-gold/10 absolute w-full">
+            <div class="px-4 pt-2 pb-6 space-y-1 text-center flex flex-col">
+                <a href="#inicio" class="block px-3 py-4 text-base font-medium text-beige/80 hover:text-gold border-b border-white/5 uppercase tracking-wide">Inicio</a>
+                <a href="#nosotros" class="block px-3 py-4 text-base font-medium text-beige/80 hover:text-gold border-b border-white/5 uppercase tracking-wide">Nosotros</a>
+                <a href="#menu" class="block px-3 py-4 text-base font-medium text-beige/80 hover:text-gold border-b border-white/5 uppercase tracking-wide">Menú</a>
+                <a href="#galeria" class="block px-3 py-4 text-base font-medium text-beige/80 hover:text-gold border-b border-white/5 uppercase tracking-wide">Galería</a>
+                <a href="https://wa.me/5214421234567" target="_blank" class="block mt-4 mx-4 bg-gold text-black px-3 py-3 rounded text-base font-medium uppercase tracking-wide">Reservar</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <!-- Background Image -->
+            <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Platillo mexicano contemporáneo" class="w-full h-full object-cover opacity-50" />
+            <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-black"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto mt-16 fade-in-up">
+            <span class="text-gold tracking-[0.2em] uppercase text-sm font-medium mb-4 block">Experiencia Culinaria</span>
+            <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-bold mb-6 text-white leading-tight">
+                El nuevo sabor <br/><span class="text-gradient italic font-light">de México</span>
+            </h1>
+            <p class="text-lg md:text-xl text-beige/80 mb-10 max-w-2xl mx-auto font-light">
+                Redefinimos la tradición. Ingredientes locales, técnicas vanguardistas y un ambiente inigualable en el corazón de Querétaro.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="https://wa.me/5214421234567" target="_blank" class="bg-gold text-black hover:bg-gold-hover px-8 py-4 rounded font-medium transition-all uppercase tracking-wide shadow-[0_0_20px_rgba(212,175,55,0.3)]">
+                    Reservar por WhatsApp
+                </a>
+                <a href="#menu" class="border border-white/30 text-white hover:bg-white/10 px-8 py-4 rounded font-medium transition-all uppercase tracking-wide">
+                    Ver Menú
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="nosotros" class="py-24 bg-dark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="fade-in-up">
+                    <div class="relative w-full h-[500px] rounded-lg overflow-hidden flex shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1544148103-0773bf10d330?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Chef preparando platillos" class="object-cover w-full h-full" />
+                        <div class="absolute inset-0 border border-gold/20 m-4 rounded-lg pointer-events-none"></div>
+                    </div>
+                </div>
+                <div class="fade-in-up" style="transition-delay: 200ms;">
+                    <span class="text-gold tracking-widest uppercase text-sm font-medium mb-2 block">Nuestra Esencia</span>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold mb-6 text-white">Raíces y Evolución</h2>
+                    <p class="text-beige/70 mb-6 font-light leading-relaxed text-lg">
+                        En <strong class="text-white font-normal">Sabor Urbano</strong>, rescatamos los sabores memorables de las cocinas mexicanas de antaño y los transformamos con técnicas modernas. 
+                    </p>
+                    <p class="text-beige/70 mb-8 font-light leading-relaxed text-lg">
+                        Creado pensando en familias y jóvenes adultos, nuestro espacio combina un diseño elegante con la calidez de nuestra cultura. Cada platillo cuenta una historia, cada visita es una experiencia.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6 pt-6 border-t border-white/10">
+                        <div>
+                            <p class="text-3xl font-display text-gold mb-1">100%</p>
+                            <p class="text-sm text-beige/60 uppercase tracking-wider">Ingredientes Locales</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-display text-gold mb-1">#1</p>
+                            <p class="text-sm text-beige/60 uppercase tracking-wider">En Querétaro</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-24 bg-[#0A0A0A]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 fade-in-up">
+                <span class="text-gold tracking-widest uppercase text-sm font-medium mb-2 block">Para Degustar</span>
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-6">Platillos Destacados</h2>
+                <p class="text-beige/70 font-light">
+                    Una selección de las creaciones favoritas de nuestro chef, listas para cautivar tu paladar.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Menu Item 1 -->
+                <div class="menu-card rounded-lg overflow-hidden fade-in-up border border-white/5">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1564767609342-620cb19b2357?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Tacos de Ribeye" class="w-full h-full object-cover" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                    </div>
+                    <div class="p-6 relative">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-display font-bold text-white">Tacos de Ribeye</h3>
+                            <span class="text-gold font-medium text-lg">$280</span>
+                        </div>
+                        <p class="text-beige/60 text-sm font-light leading-relaxed">
+                            Costra de queso asadero, guacamole artesanal y salsa tatemada de morita sobre tortilla de maíz azul hecha a mano.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Menu Item 2 -->
+                <div class="menu-card rounded-lg overflow-hidden fade-in-up border border-white/5" style="transition-delay: 100ms;">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1541544741938-0af808871cc0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Ceviche Urbano" class="w-full h-full object-cover" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                    </div>
+                    <div class="p-6 relative">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-display font-bold text-white">Ceviche Urbano</h3>
+                            <span class="text-gold font-medium text-lg">$240</span>
+                        </div>
+                        <p class="text-beige/60 text-sm font-light leading-relaxed">
+                            Pesca del día curada en cítricos con leche de tigre de maracuyá, pepino, cebolla morada y rábano sandía.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Menu Item 3 -->
+                <div class="menu-card rounded-lg overflow-hidden fade-in-up border border-white/5" style="transition-delay: 200ms;">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Enchiladas de Pato" class="w-full h-full object-cover" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                    </div>
+                    <div class="p-6 relative">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-display font-bold text-white">Enchiladas de Pato</h3>
+                            <span class="text-gold font-medium text-lg">$310</span>
+                        </div>
+                        <p class="text-beige/60 text-sm font-light leading-relaxed">
+                            Bañadas en mole poblano tradicional receta de la casa, coronadas con crema de rancho y queso cotija.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12 fade-in-up">
+                <a href="https://wa.me/5214421234567?text=Hola,%20me%20gustaría%20ver%20el%20menú%20completo" target="_blank" class="inline-block border border-gold text-gold hover:bg-gold hover:text-black px-8 py-3 rounded transition-all font-medium uppercase tracking-wide text-sm">
+                    Solicitar menú completo
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="galeria" class="py-24 bg-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-12 fade-in-up">
+                <div>
+                    <span class="text-gold tracking-widest uppercase text-sm font-medium mb-2 block">Atmósfera</span>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold text-white">Nuestro Espacio</h2>
+                </div>
+            </div>
+
+            <!-- Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[200px]">
+                <div class="gallery-container relative overflow-hidden rounded-lg col-span-2 row-span-2 fade-in-up">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Interior del restaurante" class="gallery-img w-full h-full object-cover cursor-pointer" />
+                    <div class="absolute inset-0 bg-black/20 hover:bg-transparent transition-all pointer-events-none"></div>
+                </div>
+                <div class="gallery-container relative overflow-hidden rounded-lg fade-in-up" style="transition-delay: 100ms;">
+                    <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Coctelería" class="gallery-img w-full h-full object-cover cursor-pointer" />
+                </div>
+                <div class="gallery-container relative overflow-hidden rounded-lg fade-in-up" style="transition-delay: 150ms;">
+                    <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Corte de carne" class="gallery-img w-full h-full object-cover cursor-pointer" />
+                </div>
+                <div class="gallery-container relative overflow-hidden rounded-lg col-span-2 fade-in-up" style="transition-delay: 200ms;">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Ambiente y restaurante" class="gallery-img w-full h-full object-cover cursor-pointer" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 bg-[#0A0A0A] relative overflow-hidden">
+        <!-- Abstract Decoration -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-gold/5 rounded-full filter blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-80 h-80 bg-accent/5 rounded-full filter blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 fade-in-up">
+                <span class="text-gold tracking-widest uppercase text-sm font-medium mb-2 block">Testimonios</span>
+                <h2 class="font-display text-4xl font-bold text-white">¿Qué dicen nuestros clientes?</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="p-8 rounded-xl bg-dark border border-white/5 shadow-xl fade-in-up">
+                    <div class="flex text-gold mb-4 text-sm">
+                        ★★★★★
+                    </div>
+                    <p class="text-beige/80 italic font-light mb-6">
+                        "El mejor lugar en Querétaro para cenar. El ambiente es sofisticado sin ser pretencioso y los tacos de ribeye son de otro mundo. Ideal para llevar a la familia."
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-gold font-bold">
+                            M
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-white text-sm font-medium">María Fernanda L.</p>
+                            <p class="text-beige/40 text-xs">Reseña de Google</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="p-8 rounded-xl bg-dark border border-white/5 shadow-xl fade-in-up" style="transition-delay: 100ms;">
+                    <div class="flex text-gold mb-4 text-sm">
+                        ★★★★★
+                    </div>
+                    <p class="text-beige/80 italic font-light mb-6">
+                        "Una experiencia culinaria completa. Desde el cóctel de bienvenida hasta el postre. La música está al volumen perfecto para platicar."
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-gold font-bold">
+                            R
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-white text-sm font-medium">Roberto Garza</p>
+                            <p class="text-beige/40 text-xs">Reseña de Facebook</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="p-8 rounded-xl bg-dark border border-white/5 shadow-xl fade-in-up hidden lg:block" style="transition-delay: 200ms;">
+                    <div class="flex text-gold mb-4 text-sm">
+                        ★★★★★
+                    </div>
+                    <p class="text-beige/80 italic font-light mb-6">
+                        "Sabor Urbano nunca decepciona. El ceviche es fresquísimo y el servicio atento. Es mi lugar favorito para festejar cumpleaños."
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-gold font-bold">
+                            C
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-white text-sm font-medium">Carlos R.</p>
+                            <p class="text-beige/40 text-xs">Cliente Frecuente</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location & Final CTA -->
+    <section id="ubicacion" class="border-t border-white/5 flex flex-col md:flex-row">
+        <!-- Map Info -->
+        <div class="w-full md:w-1/2 bg-dark p-12 md:p-24 flex flex-col justify-center">
+            <div class="max-w-md ml-auto mr-0 md:mr-auto fade-in-up">
+                <span class="text-gold tracking-widest uppercase text-sm font-medium mb-2 block">Visítanos</span>
+                <h2 class="font-display text-4xl font-bold text-white mb-8">Te esperamos</h2>
+                
+                <div class="space-y-6 mb-10 text-beige/70 font-light">
+                    <div class="flex items-start">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gold mt-1 mr-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        <p>Av. Universidad 150, <br/>Centro Histórico, <br/>76000 Santiago de Querétaro, Qro.</p>
+                    </div>
+                    <div class="flex items-start">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gold mt-1 mr-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <p>Martes a Domingo<br/>13:00 hrs - 23:00 hrs<br/>(Lunes cerrado)</p>
+                    </div>
+                </div>
+
+                <a href="https://wa.me/5214421234567" target="_blank" class="inline-flex items-center justify-center bg-gold text-black hover:bg-gold-hover px-8 py-4 rounded font-medium transition-all w-full text-center uppercase tracking-wide text-sm shadow-[0_0_15px_rgba(212,175,55,0.2)]">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654z"/>
+                    </svg>
+                    Reservar Mesa
+                </a>
+            </div>
+        </div>
+        
+        <!-- Google Map iframe Embed -->
+        <div class="w-full md:w-1/2 h-[400px] md:h-auto min-h-[500px]">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d119565.41846985012!2d-100.46820526017382!3d20.61250278783451!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d35b8fdc5b965f%3A0x2bd0cdec95a63c63!2zU2FudGlhZ28gZGUgUXVlcsOpdGFybywgUXJvLg!5e0!3m2!1ses-419!2smx!4v1703210459807!5m2!1ses-419!2smx" 
+                class="w-full h-full grayscale-[50%] contrast-[1.2] invert-[90%] hue-rotate-180 border-0" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <!-- Logo & Copyright -->
+                <div class="mb-6 md:mb-0 text-center md:text-left">
+                    <a href="#" class="font-display font-bold text-xl tracking-wide text-gradient uppercase block mb-2">
+                        Sabor Urbano
+                    </a>
+                    <p class="text-beige/40 text-sm">
+                        &copy; 2026 Sabor Urbano. Todos los derechos reservados.
+                    </p>
+                </div>
+                
+                <!-- Social Links -->
+                <div class="flex space-x-6">
+                    <a href="https://facebook.com/saborurbano" target="_blank" rel="noopener noreferrer" class="text-beige/60 hover:text-gold transition-colors" aria-label="Facebook">
+                        <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" />
+                        </svg>
+                    </a>
+                    <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="text-beige/60 hover:text-gold transition-colors" aria-label="Instagram">
+                        <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>

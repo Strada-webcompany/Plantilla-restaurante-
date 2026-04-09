@@ -1,0 +1,85 @@
+/* Base and Variables */
+:root {
+  --color-dark: #121212;
+  --color-gold: #D4AF37;
+  --color-gold-hover: #F1C40F;
+  --color-beige: #F5F5DC;
+  --bg-color: #0A0A0A;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--color-beige);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold-hover);
+}
+
+/* Typography Overrides */
+.font-display {
+  font-family: 'Playfair Display', serif;
+}
+.font-sans {
+  font-family: 'Inter', sans-serif;
+}
+
+/* Animations */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-in-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hover Effects */
+.menu-card {
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  background: linear-gradient(145deg, #181818, #121212);
+}
+.menu-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px -5px rgba(212, 175, 55, 0.15);
+}
+
+.gallery-img {
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.gallery-container:hover .gallery-img {
+  transform: scale(1.05);
+}
+
+/* Floating WhatsApp Button */
+.whatsapp-float {
+  background-color: #25D366;
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+.whatsapp-float:hover {
+  transform: scale(1.1) rotate(5deg);
+  background-color: #1EBE55;
+}
+
+/* Gradient text */
+.text-gradient {
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(to right, #D4AF37, #F5F5DC);
+}
